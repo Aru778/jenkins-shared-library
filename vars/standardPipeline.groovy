@@ -78,7 +78,13 @@ def call(Map config = [:]) {
                     message: "FAILED: ${JOB_NAME} #${BUILD_NUMBER}"
                 )
             }
-
+            unstable {
+                slackSend(
+                    channel: '#jenkins', 
+                    color: 'warning',
+                    message: "UNSTABLE: ${JOB_NAME} #${BUILD_NUMBER}"
+                )
+            }
             always {
                 junit testResults: '**/target/surefire-reports/*.xml',
                       allowEmptyResults: true
