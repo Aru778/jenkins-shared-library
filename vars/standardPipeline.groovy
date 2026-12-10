@@ -42,7 +42,7 @@ def call(Map config = [:]) {
             stage('SonarQube Analysis') {
                 steps {
                     withSonarQubeEnv('SonarQube') {
-                        sh 'mvn -B sonar:sonar -DskipTests 2>&1 | tee -a build.log'
+                        sh 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar -Dsonar.projectKey=sample-microservice -DskipTests 2>&1 | tee -a build.log'
                     }
                 }
             }
